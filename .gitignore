@@ -1,0 +1,38 @@
+# Environment files (never commit real secrets)
+.env
+.env.*
+!.env.example
+
+# Dependencies
+/backend/vendor/
+/frontend/node_modules/
+node_modules/
+vendor/
+
+# Frontend build output
+/frontend/dist/
+/frontend/.vite/
+/backend/public/build/
+/backend/public/hot/
+
+# Laravel runtime files
+/backend/storage/*.key
+/backend/storage/logs/*
+!/backend/storage/logs/.gitignore
+/backend/storage/framework/cache/*
+!/backend/storage/framework/cache/.gitignore
+/backend/storage/framework/sessions/*
+!/backend/storage/framework/sessions/.gitignore
+/backend/storage/framework/views/*
+!/backend/storage/framework/views/.gitignore
+/backend/bootstrap/cache/*.php
+!/backend/bootstrap/cache/.gitignore
+
+# Logs and editor files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
