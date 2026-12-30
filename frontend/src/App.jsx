@@ -1,12 +1,33 @@
-function App() {
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import Footer from './components/Footer'
+import Navbar from './components/Navbar'
+import { AuthProvider } from './context/AuthContext'
+import Destinations from './pages/Destinations'
+import Home from './pages/Home'
+import Login from './pages/Login'
+import Register from './pages/Register'
+
+// Main application component with layout and client-side routing
+export default function App() {
   return (
-    <main className="flex min-h-screen items-center justify-center px-4">
-      <section className="w-full max-w-lg rounded-card bg-surface p-8 text-center shadow-sm">
-        <h1 className="text-3xl font-semibold">Nepal Explorer</h1>
-        <p className="mt-2">Frontend scaffolding is ready.</p>
-      </section>
-    </main>
+    <AuthProvider>
+      <BrowserRouter>
+        <div className="min-h-screen flex flex-col bg-[#F7F5F0] text-[#1F2933]">
+          <Navbar />
+
+          <main className="flex-1">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/destinations" element={<Destinations />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </main>
+
+          <Footer />
+        </div>
+      </BrowserRouter>
+    </AuthProvider>
   )
 }
-
-export default App
