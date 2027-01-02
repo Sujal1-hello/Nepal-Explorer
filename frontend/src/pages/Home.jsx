@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Calendar, Compass, Hotel, ShieldCheck } from 'lucide-react'
+import heroImage from '../assets/nepal-hero.jpg'
 import { useAuth } from '../context/useAuth'
 
 // Simple Home page with hero section and three clean overview cards
@@ -62,26 +63,18 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Clean inline SVG hero illustration (zero network requests) */}
+            {/* Real Himalayan sunrise photograph */}
             <div className="hidden lg:block">
-              <div className="bg-white/5 border border-white/10 rounded-xl p-6">
-                <svg
-                  viewBox="0 0 460 280"
-                  className="w-full h-auto"
-                  role="img"
-                  aria-label="Illustration of Nepal mountains at sunrise"
-                >
-                  <rect width="460" height="280" rx="12" fill="#16304C" />
-                  <circle cx="355" cy="75" r="34" fill="#E0A030" />
-                  <circle cx="355" cy="75" r="52" fill="#E0A030" opacity="0.18" />
-                  <polygon points="0,280 115,110 230,280" fill="#274E78" />
-                  <polygon points="115,110 148,158 122,148 106,166 84,146" fill="#F7F5F0" />
-                  <polygon points="105,280 245,70 385,280" fill="#1F4267" />
-                  <polygon points="245,70 288,134 260,122 242,144 218,120 198,136" fill="#FFFFFF" />
-                  <polygon points="285,280 390,145 460,235 460,280" fill="#2C5886" />
-                  <polygon points="390,145 415,178 395,172 380,186 364,175" fill="#F7F5F0" />
-                  <path d="M0 248 Q120 225 230 248 T460 240 L460 280 L0 280 Z" fill="#C8102E" opacity="0.85" />
-                </svg>
+              <div className="relative rounded-xl overflow-hidden border border-white/15 shadow-xl">
+                <img
+                  src={heroImage}
+                  alt="Sunrise over snow-capped Annapurna peaks in Nepal"
+                  className="w-full h-80 object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1B3A5C]/80 via-transparent to-transparent" />
+                <p className="absolute bottom-4 left-4 right-4 text-xs font-medium text-gray-100">
+                  Annapurna Range at Sunrise, Nepal
+                </p>
               </div>
             </div>
           </div>
@@ -95,8 +88,8 @@ export default function Home() {
             Everything you need for your trip
           </h2>
           <p className="text-[#1F2933]/80">
-            Sprint 1 sets up authentication and role-based access. Travel
-            modules will be added in the upcoming sprints.
+            Explore destinations, vetted hotels, cultural festivals, and guided
+            travel packages across Nepal.
           </p>
         </div>
 
