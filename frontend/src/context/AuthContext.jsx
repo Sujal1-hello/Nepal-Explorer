@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
+  fetchCurrentUser,
   getCurrentUser,
   loginUser,
   logoutUser,
@@ -7,30 +8,37 @@ import {
 } from '../services/authService'
 import { AuthContext } from './useAuth'
 
-// AuthProvider shares login state across the whole React app.
-// MOCK ONLY: Currently reads/writes localStorage through authService.js.
-// Later, replace authService calls with Laravel Sanctum API requests.
+// AuthProvider shares Sanctum login state across the whole React app.
 export function AuthProvider({ children }) {
-  // Load saved user from localStorage when the app first starts
   const [user, setUser] = useState(() => getCurrentUser())
 
-  // Log in and update React state
-  function login(email, password) {
-    const loggedInUser = loginUser(email, password)
+  // Verify saved Sanctum token with backend when the app loads
+  useEffect(() => {
+    let active = true
+    fetchCurrentUser().then((verifiedUser) => {
+      if (active) {
+        setUser(verifiedUser)
+      }
+    })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  async function login(email, password, rememberMe = true) {
+    const loggedInUser = await loginUser(email, password, rememberMe)
     setUser(loggedInUser)
     return loggedInUser
   }
 
-  // Register a new user and log them in right away
-  function register(formData) {
-    const newUser = registerUser(formData)
+  async function register(formData) {
+    const newUser = await registerUser(formData)
     setUser(newUser)
     return newUser
   }
 
-  // Log out and clear React state
-  function logout() {
-    logoutUser()
+  async function logout() {
+    await logoutUser()
     setUser(null)
   }
 
